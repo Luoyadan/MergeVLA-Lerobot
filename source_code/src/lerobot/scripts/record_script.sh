@@ -1,0 +1,12 @@
+lerobot-record \
+    --robot.type=so100_follower \
+    --robot.port=/dev/tty.usbmodem5A7A0570661 \
+    --robot.id=follower_arm \
+    --robot.cameras='{"camera1": {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 20, "warmup_s": 5}, "camera2": {"type": "opencv", "index_or_path": 1, "width": 640, "height": 480, "fps": 20, "warmup_s": 5}}' \
+    --dataset.repo_id=daisy-zzz/eval_open_drawer \
+    --dataset.single_task="open drawer" \
+    --dataset.reset_time_s=5 \
+    --dataset.num_episodes=20 \
+    --dataset.fps=15 \
+    --policy.path=daisy-zzz/open_drawer \
+    --policy.device=mps 

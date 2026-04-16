@@ -2,9 +2,10 @@
 
 ## Two formats you may encounter
 
-1. **LeRobot / Hugging Face policy folder** (recommended for `lerobot-record`, `lerobot-eval`, and `SmolVLAPolicy.from_pretrained`):
-   - `config.json` — policy configuration
-   - `model.safetensors` — weights (or split shards on the Hub)
+1. **LeRobot / Hugging Face policy folder** (recommended for `lerobot-record`, `lerobot-eval`, and `MergeVLAPolicy.from_pretrained`):
+   - `config.json` — policy configuration (`"type": "mergevla"` or legacy `"adapter"`)
+   - `model.safetensors` — backbone weights (or split shards on the Hub)
+   - Often a **`lora_adapter/`** subtree with `adapter_model.safetensors` when using PEFT (see your training export)
 
 2. **Raw PyTorch checkpoint** (`.pt` in `checkpoints/real_world_so101/`):
    - Typically produced by custom training loops
@@ -35,7 +36,7 @@
 
 ## Exporting to LeRobot format
 
-After loading your checkpoint into a `SmolVLAPolicy` instance in Python, call:
+After loading your checkpoint into a `MergeVLAPolicy` instance in Python, call:
 
 ```python
 policy.save_pretrained("/path/to/export_dir")
@@ -46,5 +47,7 @@ That directory can be passed to:
 ```bash
 lerobot-record --policy.path=/path/to/export_dir ...
 ```
+
+Use **`--policy.path`** on the CLI (not `--policy.pretrained_path`); the latter is an internal config field set from `path`.
 
 If your `.pt` structure differs, add a small loader script in your fork that builds the policy, loads weights, then runs `save_pretrained`.

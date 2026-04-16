@@ -26,7 +26,7 @@
 <p>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot"><img src="https://img.shields.io/badge/GitHub-repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-2F855A?style=for-the-badge&logo=apache&logoColor=white" alt="License"/></a>
-  <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-0.1.0-5AC8FA?style=for-the-badge&logo=git&logoColor=white" alt="Changelog"/></a>
+  <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-0.2.0-5AC8FA?style=for-the-badge&logo=git&logoColor=white" alt="Changelog"/></a>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/issues"><img src="https://img.shields.io/badge/Issues-tracker-007AFF?style=for-the-badge&logo=github&logoColor=white" alt="Issues"/></a>
 </p>
 
@@ -43,7 +43,7 @@
   <a href="docs/REAL_WORLD_DEPLOYMENT.md"><img src="https://img.shields.io/badge/Guide-real--world%20deploy-34C759?style=for-the-badge&logo=apple&logoColor=white" alt="Deploy guide"/></a>
   <a href="docs/CHECKPOINTS.md"><img src="https://img.shields.io/badge/Guide-checkpoints%20%26%20Hub-A2845E?style=for-the-badge&logo=weightsandbiases&logoColor=white" alt="Checkpoints"/></a>
   <a href="checkpoints/real_world_so101/README.md"><img src="https://img.shields.io/badge/Weights-SO--101%20checkpoints-5856D6?style=for-the-badge&logo=pytorch&logoColor=white" alt="SO-101 checkpoints"/></a>
-  <a href="lerobot/pyproject.toml"><img src="https://img.shields.io/badge/Package-pyproject-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="pyproject"/></a>
+  <a href="source_code/pyproject.toml"><img src="https://img.shields.io/badge/Package-pyproject-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="pyproject"/></a>
 </p>
 
 <!-- Stack -->
@@ -52,7 +52,7 @@
   <img src="https://img.shields.io/badge/PyTorch-LeRobot%20pin-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
   <img src="https://img.shields.io/badge/CUDA-recommended-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA"/>
   <img src="https://img.shields.io/badge/Conda-env%20%60lerobot%60-44A833?style=flat-square&logo=anaconda&logoColor=white" alt="Conda"/>
-  <img src="https://img.shields.io/badge/Policy-SmolVLA%20stack-8E8E93?style=flat-square&logo=pytorch&logoColor=white" alt="SmolVLA stack"/>
+  <img src="https://img.shields.io/badge/Policy-mergevla%20(Prismatic%2BLoRA)-8E8E93?style=flat-square&logo=pytorch&logoColor=white" alt="MergeVLA policy"/>
 </p>
 
 <!-- Repo pulse (GitHub) -->
@@ -81,16 +81,25 @@
 
 Benchmarks, architecture figures, and video rollouts live on the **[project page](https://mergevla.github.io/)**. Scope here: **robotics code · checkpoints · deployment notes**.
 
+### Which policy implementation is in this repo?
+
+| Registered `type` | Class | Location |
+|-------------------|--------|----------|
+| **`mergevla`** (preferred) | `MergeVLAConfig` / `MergeVLAPolicy` | `source_code/src/lerobot/policies/mergevla/` |
+| **`adapter`** (legacy checkpoints) | `AdapterConfig` / `AdapterPolicy` | Same package — empty subclasses for backward-compatible `config.json` |
+
+This is the **MergeVLA** real-robot stack built on the **Prismatic / OpenVLA-style** backbone with **LoRA** (PEFT), not Hugging Face **SmolVLA** (`smolvla`) and not the separate **[VLA-Adapter](https://arxiv.org/abs/2509.09372)** reference codebase. Old saves that still say `"type": "adapter"` keep working; new exports should use `"type": "mergevla"`.
+
 <br/>
 
 ## Repository map
 
 | | Path | What you get |
 |:--:|------|--------------|
-| Core | `lerobot/` | Installable LeRobot tree (`pip install -e`) with VLA / SmolVLA policy code for deployment |
-| Weights | `checkpoints/real_world_so101/` | Frozen training **`.pt`** checkpoints from physical SO-101 runs |
+| Core | **`source_code/`** | Full **LeRobot** package containing **`mergevla`** policy code (`pip install -e` from this directory). Large local weight folders under `policies/mergevla/` are **not** shipped in git (download separately or use Hub). |
+| Weights | `checkpoints/real_world_so101/` | Extra **`.pt`** checkpoints (optional; Prismatic exports usually use `config.json` + `model.safetensors` per task) |
 | Guide | `docs/REAL_WORLD_DEPLOYMENT.md` | Conda, extras, `lerobot-record` example, safety |
-| Guide | `docs/CHECKPOINTS.md` | `.pt` vs Hub layout, when to use Hugging Face, `save_pretrained` |
+| Guide | `docs/CHECKPOINTS.md` | Weight layout, Hugging Face, `save_pretrained` |
 
 <br/>
 
@@ -102,11 +111,11 @@ Benchmarks, architecture figures, and video rollouts live on the **[project page
 git clone https://github.com/Luoyadan/MergeVLA-Lerobot.git
 cd MergeVLA-Lerobot
 conda activate lerobot
-cd lerobot
-pip install -e ".[smolvla,feetech]"
+cd source_code
+pip install -e ".[mergevla,feetech]"
 ```
 
-**2. Policy format** — LeRobot CLIs expect a directory with `config.json` and `model.safetensors`. The shipped `.pt` files are **raw checkpoints**; convert or export before `--policy.path` (details in [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md)).
+**2. Policy format** — On the CLI use **`--policy.path=/path/to/checkpoint_dir`** (this fills `pretrained_path` internally; do not rely on `--policy.pretrained_path` for `lerobot-record` here). The directory needs `config.json` with `"type": **`mergevla`** or legacy **`adapter`**, plus weights / LoRA as in your export (see [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md)).
 
 **3. Hardware** — Camera, port, and task strings: [docs/REAL_WORLD_DEPLOYMENT.md](docs/REAL_WORLD_DEPLOYMENT.md).
 
@@ -139,7 +148,7 @@ Match **language** to the dataset you trained on. Skills aligned with the [Merge
 
 | | |
 |--|--|
-| **LeRobot fork** | Version metadata in `lerobot/pyproject.toml`; may differ from PyPI |
+| **LeRobot fork** | Version metadata in `source_code/pyproject.toml`; may differ from PyPI |
 | **GPU** | Strongly recommended for VLA latency |
 | **Checkpoint filenames** | `ckpt_STEP.pt` encodes training step; map to task via **your** logs |
 
@@ -166,7 +175,7 @@ If the proceedings entry is not yet in IEEE Xplore, add the official page range 
 }
 ```
 
-Also cite **[LeRobot](https://github.com/huggingface/lerobot)** when using this fork.
+Also cite **[LeRobot](https://github.com/huggingface/lerobot)** when using this codebase. If you compare to compact VLAs, cite relevant baselines (e.g. [SmolVLA](https://huggingface.co/papers/2506.01844), [VLA-Adapter](https://arxiv.org/abs/2509.09372)) in the related-work section of your paper — this repo’s policy is **MergeVLA’s Prismatic+LoRA integration**, not those upstream packages verbatim.
 
 <br/>
 
@@ -178,7 +187,7 @@ From your machine (replace the commit message as needed):
 cd /path/to/MergeVLA-Lerobot
 
 git status
-git add README.md CHANGELOG.md .gitignore docs/ checkpoints/ lerobot/
+git add README.md CHANGELOG.md .gitignore docs/ checkpoints/ source_code/
 # or: git add -A
 
 git commit -m "docs: CVPR citation and README refresh"
