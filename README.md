@@ -7,8 +7,8 @@
 ### Real-robot SO-101 · LeRobot · Vision–Language–Action
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=22&duration=3000&pause=1200&color=F5F5F7&center=true&vCenter=true&width=920&lines=Cross-skill+model+merging+for+a+generalist+VLA+agent;Deploy+merged+experts+on+physical+SO-101+via+LeRobot;Code+%2B+checkpoints+for+lab-to-table+reproduction">
-  <img alt="MergeVLA tagline" src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=22&duration=3000&pause=1200&color=1D1D1F&center=true&vCenter=true&width=920&lines=Cross-skill+model+merging+for+a+generalist+VLA+agent;Deploy+merged+experts+on+physical+SO-101+via+LeRobot;Code+%2B+checkpoints+for+lab-to-table+reproduction">
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=22&duration=3000&pause=1200&color=F5F5F7&center=true&vCenter=true&width=920&lines=Cross-skill+model+merging+for+a+generalist+VLA+agent;Deploy+merged+experts+on+physical+SO-101+via+LeRobot;LeRobot+source+and+deployment+guides+%E2%80%94+weights+are+your+own">
+  <img alt="MergeVLA tagline" src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=22&duration=3000&pause=1200&color=1D1D1F&center=true&vCenter=true&width=920&lines=Cross-skill+model+merging+for+a+generalist+VLA+agent;Deploy+merged+experts+on+physical+SO-101+via+LeRobot;LeRobot+source+and+deployment+guides+%E2%80%94+weights+are+your+own">
 </picture>
 
 <br/>
@@ -26,7 +26,7 @@
 <p>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot"><img src="https://img.shields.io/badge/GitHub-repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-2F855A?style=for-the-badge&logo=apache&logoColor=white" alt="License"/></a>
-  <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-0.2.0-5AC8FA?style=for-the-badge&logo=git&logoColor=white" alt="Changelog"/></a>
+  <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-0.3.0-5AC8FA?style=for-the-badge&logo=git&logoColor=white" alt="Changelog"/></a>
   <a href="https://github.com/Luoyadan/MergeVLA-Lerobot/issues"><img src="https://img.shields.io/badge/Issues-tracker-007AFF?style=for-the-badge&logo=github&logoColor=white" alt="Issues"/></a>
 </p>
 
@@ -41,8 +41,6 @@
 <!-- This repo docs -->
 <p>
   <a href="docs/REAL_WORLD_DEPLOYMENT.md"><img src="https://img.shields.io/badge/Guide-real--world%20deploy-34C759?style=for-the-badge&logo=apple&logoColor=white" alt="Deploy guide"/></a>
-  <a href="docs/CHECKPOINTS.md"><img src="https://img.shields.io/badge/Guide-checkpoints%20%26%20Hub-A2845E?style=for-the-badge&logo=weightsandbiases&logoColor=white" alt="Checkpoints"/></a>
-  <a href="checkpoints/real_world_so101/README.md"><img src="https://img.shields.io/badge/Weights-SO--101%20checkpoints-5856D6?style=for-the-badge&logo=pytorch&logoColor=white" alt="SO-101 checkpoints"/></a>
   <a href="source_code/pyproject.toml"><img src="https://img.shields.io/badge/Package-pyproject-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="pyproject"/></a>
 </p>
 
@@ -65,7 +63,7 @@
 
 <br/>
 
-**Quick links** — [Project site](https://mergevla.github.io/) · [Paper](https://arxiv.org/abs/2511.18810) · [PDF](https://arxiv.org/pdf/2511.18810) · [LeRobot](https://huggingface.co/docs/lerobot/index) · [SO-101 build](https://huggingface.co/docs/lerobot/so101) · [Deploy guide](docs/REAL_WORLD_DEPLOYMENT.md) · [Checkpoints](docs/CHECKPOINTS.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Citation](#citation)
+**Quick links** — [Project site](https://mergevla.github.io/) · [Paper](https://arxiv.org/abs/2511.18810) · [PDF](https://arxiv.org/pdf/2511.18810) · [LeRobot](https://huggingface.co/docs/lerobot/index) · [SO-101 build](https://huggingface.co/docs/lerobot/so101) · [Deploy guide](docs/REAL_WORLD_DEPLOYMENT.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Citation](#citation)
 
 <br/>
 
@@ -77,9 +75,9 @@
 
 ## Overview
 
-**MergeVLA** studies cross-skill merging for vision–language–action models. This repository is a **focused distribution**: a **LeRobot** fork plus **real-world SO-101 checkpoints**, so you can go from merged weights to hardware without dragging in full simulation stacks.
+**MergeVLA** studies cross-skill merging for vision–language–action models. This repository ships **LeRobot source** (`source_code/`) and **deployment docs** for the SO-101; **trained weights are not included** — use your own exports or Hugging Face model repos.
 
-Benchmarks, architecture figures, and video rollouts live on the **[project page](https://mergevla.github.io/)**. Scope here: **robotics code · checkpoints · deployment notes**.
+Benchmarks, architecture figures, and video rollouts live on the **[project page](https://mergevla.github.io/)**. Scope here: **robotics code · deployment guides**.
 
 ### Which policy implementation is in this repo?
 
@@ -96,10 +94,8 @@ This is the **MergeVLA** real-robot stack built on the **Prismatic / OpenVLA-sty
 
 | | Path | What you get |
 |:--:|------|--------------|
-| Core | **`source_code/`** | Full **LeRobot** package containing **`mergevla`** policy code (`pip install -e` from this directory). Large local weight folders under `policies/mergevla/` are **not** shipped in git (download separately or use Hub). |
-| Weights | `checkpoints/real_world_so101/` | Extra **`.pt`** checkpoints (optional; Prismatic exports usually use `config.json` + `model.safetensors` per task) |
-| Guide | `docs/REAL_WORLD_DEPLOYMENT.md` | Conda, extras, `lerobot-record` example, safety |
-| Guide | `docs/CHECKPOINTS.md` | Weight layout, Hugging Face, `save_pretrained` |
+| Core | **`source_code/`** | Full **LeRobot** package with **`mergevla`** policy code (`pip install -e` from this directory). Local weight trees under `policies/mergevla/` stay **out of git** (see `.gitignore`). |
+| Guide | `docs/REAL_WORLD_DEPLOYMENT.md` | Install, `--policy.path`, cameras, `lerobot-record` example, safety, weight layout |
 
 <br/>
 
@@ -115,7 +111,7 @@ cd source_code
 pip install -e ".[mergevla,feetech]"
 ```
 
-**2. Policy format** — On the CLI use **`--policy.path=/path/to/checkpoint_dir`** (this fills `pretrained_path` internally; do not rely on `--policy.pretrained_path` for `lerobot-record` here). The directory needs `config.json` with `"type": **`mergevla`** or legacy **`adapter`**, plus weights / LoRA as in your export (see [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md)).
+**2. Weights** — Supply your own trained folder and pass **`--policy.path=...`** (see [docs/REAL_WORLD_DEPLOYMENT.md](docs/REAL_WORLD_DEPLOYMENT.md)). Needs `config.json` (`"type": "mergevla"` or legacy `"adapter"`), `model.safetensors`, and any `lora_adapter/` your run expects.
 
 **3. Hardware** — Camera, port, and task strings: [docs/REAL_WORLD_DEPLOYMENT.md](docs/REAL_WORLD_DEPLOYMENT.md).
 
@@ -133,14 +129,9 @@ Match **language** to the dataset you trained on. Skills aligned with the [Merge
 
 <br/>
 
-## Checkpoints & Hugging Face
+## Weights & Hugging Face
 
-| | Use case |
-|--|----------|
-| **`checkpoints/` in this repo** | Fast lab handoff (~34 MB total for three `.pt` files) |
-| **Hugging Face Model repos** | Public release, versioning, LFS, `huggingface-cli download`, model cards |
-
-**Recommendation:** publish **deployment-ready** trees (`config.json` + `model.safetensors`) on the Hub per skill; keep `.pt` as optional artifacts for exact step-level reproducibility. See [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md).
+This repo **does not** distribute task checkpoints. For sharing or backup, publish **deployment-ready** model directories (or Hub repos) with `config.json`, weights, and model cards — see the [Hugging Face Hub](https://huggingface.co/docs/hub/index) and [LeRobot docs](https://huggingface.co/docs/lerobot/index).
 
 <br/>
 
@@ -150,9 +141,8 @@ Match **language** to the dataset you trained on. Skills aligned with the [Merge
 |--|--|
 | **LeRobot fork** | Version metadata in `source_code/pyproject.toml`; may differ from PyPI |
 | **GPU** | Strongly recommended for VLA latency |
-| **Checkpoint filenames** | `ckpt_STEP.pt` encodes training step; map to task via **your** logs |
 
-Pin a **git tag** and Hub revisions when reporting numbers.
+Pin a **git tag** and Hub revision IDs when reporting benchmark numbers.
 
 <br/>
 
@@ -187,7 +177,7 @@ From your machine (replace the commit message as needed):
 cd /path/to/MergeVLA-Lerobot
 
 git status
-git add README.md CHANGELOG.md .gitignore docs/ checkpoints/ source_code/
+git add README.md CHANGELOG.md .gitignore docs/ source_code/
 # or: git add -A
 
 git commit -m "docs: CVPR citation and README refresh"
@@ -207,7 +197,7 @@ git branch -M main
 git push -u origin main
 ```
 
-**Large files:** if GitHub rejects `.pt` checkpoints, use [Git LFS](https://git-lfs.com/) (`git lfs track "*.pt"`) or host weights on the Hugging Face Hub instead (see [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md)).
+**Large files:** keep weight artifacts on the [Hugging Face Hub](https://huggingface.co/docs/hub/index) or Git LFS; do not commit multi-GB trees into this repo.
 
 <br/>
 

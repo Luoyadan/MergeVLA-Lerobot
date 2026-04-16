@@ -25,7 +25,15 @@ pip install -e ".[mergevla,feetech]"
 
 ## Policy path
 
-The **`lerobot-record` CLI** uses **`--policy.path=...`** (not `--policy.pretrained_path`). That argument is the folder with your export; LeRobot then sets `policy.pretrained_path` internally and loads `config.json` (`"type": "mergevla"` or legacy `"adapter"`), **`model.safetensors`**, and any **`lora_adapter/`** files (see [CHECKPOINTS.md](./CHECKPOINTS.md)).
+The **`lerobot-record` CLI** uses **`--policy.path=...`** (not `--policy.pretrained_path`). That argument is the folder with your export; LeRobot then sets `policy.pretrained_path` internally.
+
+**Typical contents of that folder**
+
+- `config.json` with `"type": "mergevla"` (preferred) or legacy `"adapter"`
+- `model.safetensors` (and/or shards listed in the config)
+- Optional **`lora_adapter/`** with PEFT weights (`adapter_model.safetensors`, etc.) when you trained with LoRA
+
+Use **`huggingface-cli download`** or your own training export — this distribution repo does not ship task weights.
 
 ## Task language
 

@@ -30,9 +30,6 @@ outputs/
 wandb/
 *.log
 
-# Optional: omit large checkpoints from git and fetch from Hugging Face instead
-# checkpoints/**/*.pt
-
 # Local Prismatic / merged weights (never commit multi-GB trees)
 source_code/src/lerobot/policies/mergevla/pretrained_models/
 source_code/src/lerobot/policies/mergevla/checkpoints*/
